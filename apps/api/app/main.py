@@ -81,7 +81,7 @@ def get_db() -> Database:
 @lru_cache
 def get_app_engine() -> Engine:
     """The app's own database (usage counters, answer cache), migrated with Alembic."""
-    return create_engine(get_settings().app_db_url, pool_pre_ping=True)
+    return create_engine(get_settings().app_db_url, pool_pre_ping=True, connect_args={"connect_timeout": 10})
 
 
 @lru_cache
