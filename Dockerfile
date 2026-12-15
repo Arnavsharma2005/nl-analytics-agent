@@ -35,5 +35,5 @@ RUN useradd --system --no-create-home app
 USER app
 EXPOSE 8000
 # On every start: bring the app's own tables up to date, load the sample data if it isn't there yet (unless
-# SAMPLE_DATA=false), then serve.
-CMD ["sh", "-c", "alembic upgrade head && python -m app.seed --if-empty && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# SAMPLE_DATA=false), then serve. With no reachable database it still serves (scripts/start.sh says why).
+CMD ["sh", "scripts/start.sh"]

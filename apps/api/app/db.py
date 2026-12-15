@@ -116,7 +116,8 @@ class Database:
 
     def __init__(self, url: str, statement_timeout_ms: int = 10_000, max_rows: int = 500, max_cost: float = 0,
                  personal_columns: Iterable[str] = ()):
-        self.engine: Engine = create_engine(url, pool_pre_ping=True)
+        # connect_timeout: an unreachable host fails in seconds instead of hanging requests for minutes.
+        self.engine: Engine = create_engine(url, pool_pre_ping=True, connect_args={"connect_timeout": 10})
         self.statement_timeout_ms = statement_timeout_ms
         self.max_rows = max_rows
         self.max_cost = max_cost
